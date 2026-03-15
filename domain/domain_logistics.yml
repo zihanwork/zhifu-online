@@ -1,0 +1,33 @@
+version: "3.1"
+# 使用 rasa pro 的写法,slots定义中一些参数名和对应值都是固定的，不要自行猜测
+slots:
+  # === 查询物流 ===
+  logistics_id: # 物流ID
+    type: text
+    mappings:
+      - type: controlled
+
+  # === 投诉物流 ===
+  logistics_complaint: # 物流投诉内容
+    type: text
+    mappings:
+      - type: controlled
+
+  other_logistics_complaint: # 其他物流投诉内容
+    type: text
+    mappings:
+      - type: from_llm
+
+responses:
+  # === 投诉物流 ===
+  utter_ask_other_logistics_complaint:
+    - text: "请详细描述 {logistics_id} 遇到的问题"
+
+actions:
+  # === 查询承运商 ===
+  - action_get_logistics_companys # 获取支持的承运商
+  # === 查询物流 ===
+  - action_get_logistics_info # 获取物流信息
+  # === 投诉物流 ===
+  - action_ask_logistics_complaint # 询问投诉的内容
+  - action_record_logistics_complaint # 记录投诉信息
